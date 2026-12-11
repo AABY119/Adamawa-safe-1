@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ha">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233f"><meta name="description" content="Adamawa Safe — emergency reporting for Adamawa State, Nigeria">
+<link rel="manifest" href="manifest.webmanifest">\n<script src="config.js"></script><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Adamawa Safe</title>
+<style>
+:root{--navy:#10233f;--navy2:#193657;--red:#c62828;--bg:#f3f6fa;--ink:#172235;--muted:#64748b;--line:#dce3ec;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px max(18px,calc((100% - 900px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}.logo{background:#fff;color:var(--red);border-radius:12px;padding:8px}
+button,select,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700}
+.lang{background:#294665;color:#fff;border:1px solid #49627e;padding:8px 12px}
+main{max-width:900px;margin:24px auto;padding:0 16px 40px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;border-radius:22px;padding:26px;text-align:center}
+.hero h1{margin:0 0 6px;font-size:clamp(1.5rem,5vw,2.2rem)}.hero p{color:#d7e3f1;margin:0 0 20px}
+.sos{width:154px;height:154px;border-radius:50%;background:var(--red);color:#fff;border:8px solid #ef9a9a;box-shadow:0 0 0 8px #ffffff18;font-size:1.45rem;display:block;margin:0 auto}
+.sos small{display:block;font-size:.7rem;font-weight:600}.hint{font-size:.85rem;color:#d7e3f1;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 12px #13243a08}
+.card h2{font-size:1.1rem;margin:0 0 12px}.wide{grid-column:1/-1}
+label{display:block;font-weight:650;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px;background:#fff;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.primary{background:var(--navy);color:#fff}.secondary{background:#e8eef5;color:var(--navy)}.danger{background:var(--red);color:white}.call{background:var(--green);color:white}
+.status{padding:11px 13px;border-radius:10px;background:#eef4fb;color:#27415e;font-size:.92rem;margin-top:10px;overflow-wrap:anywhere}
+.warning{background:#fff7e6;border:1px solid #f2d28c;color:#714d08;padding:13px;border-radius:12px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.9rem}.contact-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:18px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}header{padding:14px 16px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo">✚</span><span>ADAMAWA SAFE</span></div><button class="lang" id="langBtn" type="button">English</button></header>
+<main>
+<section class="hero">
+<h1 data-ha="Taimakon gaggawa a Adamawa" data-en="Emergency help in Adamawa">Taimakon gaggawa a Adamawa</h1>
+<p data-ha="Idan kana cikin haɗari, kira lambar gaggawa ko shirya rahoto." data-en="If you are in danger, call emergency services or prepare a report.">Idan kana cikin haɗari, kira lambar gaggawa ko shirya rahoto.</p>
+<button class="sos" id="sosBtn" type="button">SOS<small data-ha="NEMI TAIMAKO" data-en="GET HELP">NEMI TAIMAKO</small></button>
+<div class="hint" data-ha="Danna SOS domin cike rahoton gaggawa." data-en="Tap SOS to complete an emergency report.">Danna SOS domin cike rahoton gaggawa.</div>
+</section>
+
+<div class="grid">
+<section class="card wide" id="report">
+<h2 data-ha="Rahoton gaggawa / Emergency report" data-en="Emergency report">Rahoton gaggawa / Emergency report</h2>
+<div class="warning" data-ha="Idan rayuwa na cikin haɗari yanzu, kada ka jira fom: kira 112 ko ka nemi taimakon kusa." data-en="If someone is in immediate danger, do not wait for this form: call 112 or get nearby help.">Idan rayuwa na cikin haɗari yanzu, kada ka jira fom: kira 112 ko ka nemi taimakon kusa.</div>
+<form id="reportForm">
+<label for="incident" data-ha="Me ke faruwa?" data-en="What is happening?">Me ke faruwa?</label>
+<select id="incident" required>
+<option value="" data-ha="Zaɓi nau'in abin da ya faru" data-en="Choose incident type">Zaɓi nau'in abin da ya faru</option>
+<option value="Robbery / Fashi">Fashi / Robbery</option><option value="Road accident / Hatsarin mota">Hatsarin mota / Road accident</option>
+<option value="Fire / Gobara">Gobara / Fire</option><option value="Violence / Rikici">Rikici ko tashin hankali / Violence</option>
+<option value="Medical emergency / Gaggawar lafiya">Gaggawar lafiya / Medical emergency</option>
+<option value="Missing person / Bacewar mutum">Bacewar mutum / Missing person</option><option value="Other / Wani abu">Wani abu / Other</option>
+</select>
+<label for="details" data-ha="Bayani kan abin da ya faru" data-en="Describe what happened">Bayani kan abin da ya faru</label>
+<textarea id="details" maxlength="1000" placeholder="Bayyana abin da ka gani... / Describe what you saw..." required></textarea>
+<div class="row">
+<div><label for="fullname" data-ha="Sunanka (na zaɓi)" data-en="Your name (optional)">Sunanka (na zaɓi)</label><input id="fullname" autocomplete="name"></div>
+<div><label for="phone" data-ha="Lambar wayarka (na zaɓi)" data-en="Your phone (optional)">Lambar wayarka (na zaɓi)</label><input id="phone" type="tel" autocomplete="tel"></div>
+</div>
+<label for="place" data-ha="Adireshi ko wurin da kake (idan ka sani)" data-en="Address or area (if known)">Adireshi ko wurin da kake (idan ka sani)</label>
+<input id="place" placeholder="Misali: Jimeta, Yola / e.g. Jimeta, Yola">
+<div class="row" style="margin-top:14px"><button class="secondary" id="locBtn" type="button" data-ha="Samo GPS location" data-en="Get GPS location">Samo GPS location</button><button class="primary" type="submit" data-ha="Shirya SMS" data-en="Prepare SMS">Shirya SMS</button></div>
+<div id="locationStatus" class="status" aria-live="polite">Ba a samo location ba tukuna. / Location not detected yet.</div>
+<div id="smsStatus" class="status" aria-live="polite" hidden></div>
+</form>
+</section>
+
+<section class="card">
+<h2 data-ha="Kiran gaggawa" data-en="Emergency call">Kiran gaggawa</h2>
+<p class="muted" data-ha="Lambar gaggawa ta Najeriya." data-en="Nigeria's emergency number.">Lambar gaggawa ta Najeriya.</p>
+<div class="contact-row"><strong>112</strong><a href="tel:112"><button class="call" type="button" data-ha="Kira yanzu" data-en="Call now">Kira yanzu</button></a></div>
+<p class="muted" data-ha="Idan 112 bai samu ba, nemi taimakon hukumomin yankinka." data-en="If 112 is unavailable, contact local authorities directly.">Idan 112 bai samu ba, nemi taimakon hukumomin yankinka.</p>
+</section>
+<section class="card">
+<h2 data-ha="Lambobin 'yan sanda Adamawa" data-en="Adamawa Police contacts">Lambobin 'yan sanda Adamawa</h2>
+<p class="muted" data-ha="Lambobin da aka samu daga kundin NPF da kuma directory na waje. Ka tabbatar da aiki da su kafin dogaro da su." data-en="Numbers sourced from the NPF directory and a third-party directory. Verify availability before relying on them.">Lambobin da aka samu daga kundin NPF da kuma directory na waje. Ka tabbatar da aiki da su kafin dogaro da su.</p>
+<div class="contact-row"><span><strong>PPRO Adamawa</strong><br><small class="muted">SP Yahaya Suleiman · 08065604764</small></span><a href="tel:08065604764"><button class="call" type="button" data-ha="Kira" data-en="Call">Kira</button></a></div>
+<div class="contact-row"><span><strong>Commissioner of Police (CP)</strong><br><small class="muted">07031963747</small></span><a href="tel:07031963747"><button class="call" type="button" data-ha="Kira" data-en="Call">Kira</button></a></div>
+<div class="contact-row"><span><strong>Police Control Room</strong><br><small class="muted">08089671313 · third-party listing</small></span><a href="tel:08089671313"><button class="call" type="button" data-ha="Kira" data-en="Call">Kira</button></a></div>
+<label for="policeNumber" data-ha="Lambar da za a yi amfani da ita wajen SMS" data-en="Number to use for SMS">Lambar da za a yi amfani da ita wajen SMS</label>
+<input id="policeNumber" type="tel" value="08089671313" placeholder="080...">
+<button class="secondary" id="saveNumber" type="button" style="margin-top:10px" data-ha="Ajiye lambar SMS a wannan waya" data-en="Save SMS number on this device">Ajiye lambar SMS a wannan waya</button>
+<div id="savedContact" class="status" aria-live="polite">An zaɓi Police Control Room. / Police Control Room selected.</div>
+</section>
+<section class="card wide">
+<h2 data-ha="Taswirar wurinka" data-en="Your map location">Taswirar wurinka</h2>
+<p class="muted" data-ha="Da zarar an samo GPS, za ka iya buɗe wurin a Google Maps." data-en="Once GPS is detected, you can open the location in Google Maps.">Da zarar an samo GPS, za ka iya buɗe wurin a Google Maps.</p>
+<a id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener"><button class="secondary" type="button" data-ha="Buɗe Google Maps" data-en="Open Google Maps">Buɗe Google Maps</button></a>
+</section>
+<section class="card wide">
+<h2 data-ha="Muhimmin bayani" data-en="Important information">Muhimmin bayani</h2>
+<ul class="muted">
+<li data-ha="Wannan app kayan taimako ne; ba ya maye gurbin kiran gaggawa kai tsaye." data-en="This app is a support tool; it does not replace calling emergency services directly.">Wannan app kayan taimako ne; ba ya maye gurbin kiran gaggawa kai tsaye.</li>
+<li data-ha="A yawancin browsers, app zai buɗe SMS da saƙon da aka shirya; kai ne za ka danna Send. Ba za mu iya tabbatar da isar saƙo ba." data-en="Most browsers open the SMS app with a prefilled message; you must tap Send. Delivery cannot be confirmed by this website.">A yawancin browsers, app zai buɗe SMS da saƙon da aka shirya; kai ne za ka danna Send. Ba za mu iya tabbatar da isar saƙo ba.</li>
+<li data-ha="GPS na iya buƙatar izini kuma yawanci yana aiki ne a HTTPS." data-en="GPS requires permission and generally works only on HTTPS.">GPS na iya buƙatar izini kuma yawanci yana aiki ne a HTTPS.</li>
+<li data-ha="Kada ka kusanci mai laifi ko ka jefa kanka cikin haɗari domin samun bayani." data-en="Do not approach a perpetrator or put yourself at risk to gather details.">Kada ka kusanci mai laifi ko ka jefa kanka cikin haɗari domin samun bayani.</li>
+</ul>
+</section>
+</div>
+</main>
+<footer>Adamawa Safe · Adamawa State, Nigeria · <span data-ha="Ka fara kare kanka." data-en="Your safety comes first.">Ka fara kare kanka.</span></footer>
+<script>
+const $=id=>document.getElementById(id);\nconst apiUrl=path=>(window.ADAMAWA_API_BASE||'').replace(/\\/$/,'')+path;
+let language='ha', coords=null;
+function setLanguage(lang){language=lang;document.documentElement.lang=lang;document.querySelectorAll('[data-ha][data-en]').forEach(el=>el.textContent=el.dataset[lang]);$('langBtn').textContent=lang==='ha'?'English':'Hausa';}
+$('langBtn').addEventListener('click',()=>setLanguage(language==='ha'?'en':'ha'));
+function msg(ha,en){return language==='ha'?ha:en}
+$('sosBtn').addEventListener('click',()=>{$('report').scrollIntoView({behavior:'smooth'});$('incident').focus();});
+$('locBtn').addEventListener('click',()=>{
+ const status=$('locationStatus');
+ if(!navigator.geolocation){status.textContent=msg('Wannan browser bai goyi bayan GPS ba.','This browser does not support geolocation.');return;}
+ status.textContent=msg('Ana neman location...','Getting your location...');
+ navigator.geolocation.getCurrentPosition(pos=>{
+  coords={lat:pos.coords.latitude,lon:pos.coords.longitude};
+  const url=`https://www.google.com/maps?q=${coords.lat},${coords.lon}`;
+  status.textContent=`${msg('An samo location:','Location detected:')} ${coords.lat.toFixed(5)}, ${coords.lon.toFixed(5)}`;
+  $('mapLink').href=url;
+ },err=>{status.textContent=err.code===1?msg('Ba a ba da izinin GPS ba.','Location permission was denied.'):msg('Ba a iya samo location ba. Gwada sakewa ko rubuta adireshi.','Could not get location. Retry or enter the address manually.');},{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+});
+$('saveNumber').addEventListener('click',()=>{
+ const n=$('policeNumber').value.trim();
+ if(!n){$('savedContact').textContent=msg('Shigar da lamba tukuna.','Enter a number first.');return;}
+ localStorage.setItem('adamawaSafePoliceNumber',n);
+ $('savedContact').textContent=msg('An ajiye lambar a wannan waya: ','Saved on this device: ')+n;
+});
+const saved=localStorage.getItem('adamawaSafePoliceNumber');if(saved){$('policeNumber').value=saved;$('savedContact').textContent=msg('Lambar da aka ajiye: ','Saved number: ')+saved;}
+$('reportForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const incident=$('incident').value,details=$('details').value.trim();
+ if(!incident||!details)return;
+ const number=localStorage.getItem('adamawaSafePoliceNumber')||$('policeNumber').value.trim()||'112';
+ const loc=coords?`GPS: https://www.google.com/maps?q=${coords.lat},${coords.lon}`:`Area: ${$('place').value.trim()||'Not provided'}`;
+ const body=`ADAMAWA SAFE - EMERGENCY REPORT\nIncident: ${incident}\nDetails: ${details}\n${loc}\nName: ${$('fullname').value.trim()||'Not provided'}\nPhone: ${$('phone').value.trim()||'Not provided'}\nPlease respond if available.`;
+ const smsUrl=`sms:${encodeURIComponent(number)}?body=${encodeURIComponent(body)}`;
+ $('smsStatus').hidden=false;
+ $('smsStatus').textContent=msg('Ana aika rahoton zuwa dashboard idan an haɗa intanet, sannan za a buɗe SMS.','Submitting report to dashboard if internet is available, then opening SMS.');
+ const reportPayload={incident,details,name:$('fullname').value.trim(),phone:$('phone').value.trim(),place:$('place').value.trim(),latitude:coords?.lat??null,longitude:coords?.lon??null,language};
+ fetch(apiUrl('/api/reports'),{credentials:'include',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(reportPayload)})
+  .then(r=>{if(!r.ok)throw new Error('submit failed');return r.json();})
+  .then(()=>{$('smsStatus').textContent=msg('An aika rahoton zuwa dashboard. Duba SMS sannan ka danna Send.','Report submitted to dashboard. Review SMS and tap Send.');})
+  .catch(()=>{$('smsStatus').textContent=msg('Ba a tabbatar da aika rahoton zuwa dashboard ba. Za ka iya aika SMS, amma dashboard ba zai nuna shi ba.','Dashboard submission could not be confirmed. You can still send SMS, but the report may not appear in the dashboard.');})
+  .finally(()=>setTimeout(()=>{window.location.href=smsUrl;},700));
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
